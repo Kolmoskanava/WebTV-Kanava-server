@@ -1,12 +1,12 @@
 {
   "name": "webtv-tv-guide",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Auto-updating XMLTV feed for the WebTV TV Listings screen",
+  "description": "Auto-updating XMLTV feed for the WebTV TV Listings screen (lightweight, no heavy dependencies)",
   "main": "server.js",
   "scripts": {
-    "build": "git clone --depth 1 https://github.com/iptv-org/epg.git epg && cd epg && npm install && cd .. && node scripts/make-channels.js",
-    "start": "node server.js"
+    "build": "echo build-ok",
+    "start": "node --max-old-space-size=256 server.js"
   },
   "engines": { "node": ">=18.18.0" },
   "dependencies": { "express": "^4.19.2" }
