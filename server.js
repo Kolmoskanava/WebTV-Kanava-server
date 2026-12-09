@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 
 const PORT = process.env.PORT || 10000;
 const REFRESH_MS = (+process.env.REFRESH_HOURS || 6) * 3600e3;
-const DAYS = +process.env.DAYS || 3;                       /* days ahead, starting today */
+const DAYS = +process.env.DAYS || 2;                       /* days ahead, starting today */
 const OUT_DIR = path.join(__dirname, 'public');
 const API = 'https://il-telkku-api.prod.il.fi/v1/channel-groups';
 const FTA_GROUP = 'd63736b5-7f72-45d4-8f9e-6505f1bac855';  /* free-to-air group: Yle, MTV3, Nelonen, Sub, TV5, ... */
@@ -48,7 +48,7 @@ async function buildFi() {
         for (const p of slot) {
           const s = xmltvTime(p.startTime), e = xmltvTime(p.endTime);
           if (!s || !e || !p.programName) continue;
-          c.progs.set(s + e, { s, e, t: p.programName, d: p.description });
+          c.progs.set(s + e, { s, e, t: p.programName, d: p.description ? String(p.description).slice(0, 300) : '' });
         }
       }
     }
