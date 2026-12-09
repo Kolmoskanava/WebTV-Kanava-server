@@ -3,6 +3,6 @@ services:
     name: webtv-tv-guide
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
